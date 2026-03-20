@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SignalR Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.0/signalr.min.js"></script>
+</head>
+<body>
+    <h2>SignalR Test</h2>
+    <input id="token" placeholder="JWT Token" style="width:500px" />
+    <br/><br/>
+    <button onclick="connect()">Connect</button>
+    <button onclick="join()">Join Conv #1</button>
+    <br/><br/>
+    <input id="message" placeholder="Message" />
+    <button onclick="send()">Send</button>
+    <br/><br/>
+    <div id="log"></div>
+
+    <script>
+        let connection;
+
+        function log(msg) {
+            document.getElementById('log').innerHTML += '<p>' + msg + '</p>';
+        }
+
+        async function connect() {
+            const token = document.getElementById('token').value;
+            connection = new signalR.HubConnectionBuilder()
+                .withUrl("http://localhost:5004/hubs/chat?access_token=" + token)
+                .build();
+
+            connection.on("ReceiveMessage", (msg) => {
+                log("📩 " + msg.senderName + ": " + msg.content);
+            });
+
+            connection.on("UserTyping", (name) => {
+                log("✏️ " + name + " is typing...");
+            });
+
+            await connection.start();
+            log("✅ Connected!");
+        }
+
+        async function join() {
+            await connection.invoke("JoinConversation", 1);
+            log("✅ Joined Conv #1");
+        }
+
+        async function send() {
+            const msg = document.getElementById('message').value;
+            await connection.invoke("SendMessage", 1, msg);
+        }
+    </script>
+</body>
+</html>

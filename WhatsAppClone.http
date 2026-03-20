@@ -1,0 +1,6 @@
+@WhatsAppClone_HostAddress = http://localhost:5004
+
+GET {{WhatsAppClone_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
