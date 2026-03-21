@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WhatsAppClone")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+34328662cdcfcb47c43607dd0c0611130c3b632b")]
 [assembly: System.Reflection.AssemblyProductAttribute("WhatsAppClone")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WhatsAppClone")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

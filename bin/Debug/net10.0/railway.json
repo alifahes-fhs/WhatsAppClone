@@ -1,0 +1,9 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "buildCommand": "dotnet restore && dotnet publish -c Release -o out"
+  },
+  "deploy": {
+    "startCommand": "dotnet out/WhatsAppClone.dll"
+  }
+}
